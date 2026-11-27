@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 배치 작업 설정 예시 — textviewer 의 XML 트리 모드 시연용 -->
+<batchConfig version="2.1" env="production">
+  <schedules>
+    <schedule id="SCH001" cron="0 0 7 * * *" enabled="true">
+      <name>AI 뉴스 수집</name>
+      <target service="ErpAiNewsCollectService" method="collect"/>
+      <retry max="3" delaySeconds="60"/>
+      <notify>
+        <email>ops@teammoca.co.kr</email>
+        <onFailureOnly>true</onFailureOnly>
+      </notify>
+    </schedule>
+    <schedule id="SCH002" cron="0 30 2 * * *" enabled="false">
+      <name>일일 마감 집계</name>
+      <target service="SalesCloseService" method="closeDaily"/>
+      <retry max="1" delaySeconds="0"/>
+      <notify>
+        <email>finance@teammoca.co.kr</email>
+        <onFailureOnly>false</onFailureOnly>
+      </notify>
+    </schedule>
+  </schedules>
+  <datasources>
+    <datasource name="demo" type="h2" url="jdbc:h2:file:./data/moca" pool="5"/>
+    <datasource name="erp" type="mariadb" url="jdbc:mariadb://teammoca.cafe24.com/erp" pool="20"/>
+  </datasources>
+  <logging level="INFO">
+    <appender name="FILE" path="/logs/batch.log" maxHistory="30"/>
+    <appender name="CONSOLE" pattern="%d{HH:mm:ss} [%thread] %-5level %logger - %msg%n"/>
+  </logging>
+  <![CDATA[ 이 구간은 CDATA — 파서가 문자 그대로 다룬다. <notATag> & 특수문자 ]]>
+</batchConfig>
